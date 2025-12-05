@@ -1,0 +1,50 @@
+{
+  "name": "Support Ticket AI Automation (Example)",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "HTTP Trigger",
+      "type": "n8n-nodes-base.httpTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ],
+      "parameters": {
+        "path": "support-ticket",
+        "methods": [
+          "POST"
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "name": "Create Ticket (API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        550,
+        300
+      ],
+      "parameters": {
+        "url": "http://host.docker.internal:8000/tickets/create",
+        "method": "POST",
+        "jsonParameters": true,
+        "bodyParametersJson": "={\n  \"customer_name\": $json[\"name\"],\n  \"customer_email\": $json[\"email\"],\n  \"subject\": $json[\"subject\"],\n  \"message\": $json[\"message\"]\n}"
+      }
+    }
+  ],
+  "connections": {
+    "HTTP Trigger": {
+      "main": [
+        [
+          {
+            "node": "Create Ticket (API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
